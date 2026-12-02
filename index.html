@@ -321,6 +321,7 @@
   .tag-awareness    { color: #B26A00; border-color: #B26A00; background: rgba(178,106,0,0.06); }
   .tag-consideration{ color: #4F6B2A; border-color: #4F6B2A; background: rgba(79,107,42,0.06); }
   .tag-conversion   { color: #1F6F78; border-color: #1F6F78; background: rgba(31,111,120,0.06); }
+  .tag-thoughtleadership { color: #4A3B32; border-color: #4A3B32; background: rgba(74,59,50,0.06); }
 
   .ad-title {
     font-family: 'Jost', sans-serif;
@@ -547,6 +548,7 @@
       <button class="chip" data-label="Awareness" title="Stops the scroll: a concept, meme or bold hook that is different enough to break up a feed."><span class="chip-pip" style="background:#B26A00"></span>Awareness</button>
       <button class="chip" data-label="Consideration" title="Educates or builds proof: testimonials, badges, stats, or content like an ebook."><span class="chip-pip" style="background:#4F6B2A"></span>Consideration</button>
       <button class="chip" data-label="Conversion" title="Pushes a specific action: a demo, free trial or offer."><span class="chip-pip" style="background:#1F6F78"></span>Conversion</button>
+      <button class="chip" data-label="Thought Leadership" title="Builds authority: an expert point of view, insight or opinion rather than a product pitch."><span class="chip-pip" style="background:#4A3B32"></span>Thought Leadership</button>
     </div>
   </div>
 </div>
@@ -622,7 +624,7 @@
     { name: 'TripAdvisor' }
   ];
   const INDUSTRIES = ['B2C', 'B2B', 'D2C'];
-  const LABELS = ['Awareness', 'Consideration', 'Conversion'];
+  const LABELS = ['Awareness', 'Consideration', 'Conversion', 'Thought Leadership'];
 
   const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
   const PLATFORM_LOOKUP = {};
@@ -637,7 +639,7 @@
   const platformColor = p => (PLATFORM_LOOKUP[norm(p)] && PLATFORM_LOOKUP[norm(p)].color) || '#9A8E7E';
   const canonPlatform = p => (PLATFORM_LOOKUP[norm(p)] ? PLATFORM_LOOKUP[norm(p)].name : p);
   const industryClass = i => ({ B2C: 'tag-b2c', B2B: 'tag-b2b', D2C: 'tag-d2c' }[i] || 'tag-platform');
-  const labelClass = l => 'tag-' + l.toLowerCase();
+  const labelClass = l => 'tag-' + norm(l);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const grid = document.getElementById('ad-grid');
@@ -698,7 +700,7 @@
 
   function tagsHtml(platform, industry, labels) {
     return `<span class="tag ${platformClass(platform)}">${esc(platform)}</span>` +
-           `<span class="tag ${industryClass(industry)}">${esc(industry)}</span>` +
+           (industry && industry !== 'Unknown' ? `<span class="tag ${industryClass(industry)}">${esc(industry)}</span>` : '') +
            labels.map(l => `<span class="tag ${labelClass(l)}">${esc(l)}</span>`).join('');
   }
 
